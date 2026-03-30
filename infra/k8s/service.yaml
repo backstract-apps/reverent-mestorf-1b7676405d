@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: reverent-mestorf-1b7676405d-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: reverent-mestorf-1b7676405d
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: reverent-mestorf-1b7676405d-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-c0585f-coll-1acebf254fe74f41aa3d87599541c31c/ # e.g. /infallible-naveen-... reverent-mestorf-1b7676405d/
+  scaleTargetRef:
+    name: reverent-mestorf-1b7676405d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: reverent-mestorf-1b7676405d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
